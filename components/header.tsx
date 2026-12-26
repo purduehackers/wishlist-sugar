@@ -8,10 +8,10 @@ interface IHeaderProps {
 const Header = (props: IHeaderProps) => {
   return (
     <div>
-      <div className="text-5xl text-center font-noto">
+      <h1 className="text-5xl text-center font-noto">
         Purdue Hackers Wishlist
         <FontAwesomeIcon icon={faChessKnight} style={{ fontSize: 50 }} />
-      </div>
+      </h1>
       <div className="flex-grow border-t-2 border-black"></div>
       <div className="flex items-center justify-center w-full mt-5">
         <button
@@ -28,7 +28,13 @@ const Header = (props: IHeaderProps) => {
           className="animate-bounce"
         />
       </div>
-      <img className="mx-auto mt-5 w-96" src="typewriter.png"></img>
+      <img
+        className="mx-auto mt-5 w-96"
+        src="/typewriter.png"
+        alt=""
+        width={1505}
+        height={1569}
+      />
     </div>
   );
 };
