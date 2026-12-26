@@ -1,8 +1,5 @@
 import { signIn, signOut, useSession } from 'next-auth/react';
-import React, { Dispatch, SetStateAction, useEffect, useState } from 'react';
-
-import { fetchWishes } from '../utils/fetchWishes';
-import IWish from '../utils/interfaces/IWish';
+import React, { useEffect, useState } from 'react';
 
 interface FormState {
   title: string;
@@ -10,10 +7,10 @@ interface FormState {
 }
 
 interface IFormProps {
-  setWishes: Dispatch<SetStateAction<IWish[]>>;
+  refreshWishes: () => Promise<void>;
 }
 
-const Form = ({ setWishes }: IFormProps) => {
+const Form = ({ refreshWishes }: IFormProps) => {
   const { data: session } = useSession();
   const [inputs, setInputs] = useState<FormState>({
     title: '',
@@ -62,8 +59,7 @@ const Form = ({ setWishes }: IFormProps) => {
         details: '',
       });
       setSubmitting(false);
-      const fetchedWishes: IWish[] = await fetchWishes();
-      setWishes(fetchedWishes);
+      await refreshWishes();
     });
   };
 

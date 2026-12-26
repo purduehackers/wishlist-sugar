@@ -37,7 +37,7 @@ const Card = ({ wish }: ICardProps) => {
       id={`${wish['Title']}-card`}
     >
       <p className="text-sm text-center">{date.toDateString()}</p>
-      <h1 className="font-bold text-center capitalize">{wish['Title']}</h1>
+      <h3 className="font-bold text-center capitalize">{wish['Title']}</h3>
       <p className="text-center" id={`${wish['Title']}-p`}>
         {wish['Details']}
       </p>
